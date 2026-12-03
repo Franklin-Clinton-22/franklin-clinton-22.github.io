@@ -10,14 +10,14 @@
     <h1>Colin Mariusz Szwaja</h1>
 
     <nav class="navbar">
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">
-        <label for="menu-toggle" class="burger">
+        <button type="button" class="burger" popovertarget="meny" aria-label="Open menu">
             <span></span>
             <span></span>
             <span></span>
-        </label>
+        </button>
 
-        <ul class="nav-list">
+        <ul id="meny" class="nav-list" popover>
+            <li><button type="button" class="lukk-knapp" popovertarget="meny" popovertargetaction="hide" aria-label="Close menu">✕</button></li>
             <li><a href="index.html" class="selected">Home</a></li>
             <li><a href="about.html">About me</a></li>
             <li><a href="skills.html">Skills</a></li>

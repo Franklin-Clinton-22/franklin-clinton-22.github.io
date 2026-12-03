@@ -1,45 +1,34 @@
-
 body {
   margin: 0;
   padding: 25px;
   font-family: "Avant Garde", Avantgarde, "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
   background-color: #8fa7e6;
   background-image: url("Images/new_york.png");
-  background-size: cover;          /* Stretches photo to fill screen without tiling */
-  background-position: center;     /* Centers the background image */
-  background-attachment: fixed;    /* Keeps the background locked in place while scrolling */
+  background-size: cover;         
+  background-position: center;     
+  background-attachment: fixed;    
   min-height: 100vh;
 }
 
 h1 {
   color: #60c571;
   text-align: left;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); /* Adds contrast so text pops over bright buildings */
-  margin-top: 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); 
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
 }
 
-/* =========================================
-   2. GLASSMORPHISM BURGER MENU
-   ========================================= */
 .navbar {
-  position: relative; /* Acts as the anchor point for the absolute dropdown menu */
+  position: relative;
   display: inline-block;
-  z-index: 100;       /* Keeps the menu floating above content cards */
   margin-bottom: 20px;
 }
 
-/* Hides the raw checkbox while preserving its toggle functionality */
-.menu-toggle {
-  display: none;
-}
-
-/* The Burger Button */
 .burger {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 28px;
-  height: 20px;
+  width: 52px;
+  height: 44px;
   cursor: pointer;
   padding: 12px;
   border-radius: 15px;
@@ -48,47 +37,68 @@ h1 {
   -webkit-backdrop-filter: blur(10px) saturate(180%);
   border: 1px solid rgba(120, 255, 140, 0.4);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  box-sizing: border-box;
 }
 
-/* The three lines inside the burger button */
 .burger span {
   display: block;
   height: 3px;
   width: 100%;
   background-color: rgb(97, 196, 103);
   border-radius: 3px;
-  transition: all 0.3s ease; /* Smoothly animates into an 'X' */
 }
 
-/* The Dropdown Menu List */
-.nav-list {
-  position: absolute;
-  top: 55px;          /* Places dropdown right below the burger button */
-  left: 0;
-  width: 200px;
-  list-style-type: none;
+#meny {
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  top: 145px;
+  left: 25px;
+  width: 200px;
+  max-width: 80vw;
+  max-height: calc(100vh - 170px);
+  overflow-y: auto;
+  list-style-type: none;
   border-radius: 25px;
   background: rgba(25, 160, 45, 0.28);
   backdrop-filter: blur(10px) saturate(180%);
   -webkit-backdrop-filter: blur(10px) saturate(180%);
   border: 1px solid rgba(120, 255, 140, 0.4);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
-
-  /* CLOSED STATE */
-  max-height: 0;
   opacity: 0;
-  pointer-events: none; /* Stops users from clicking invisible links */
-  transition: max-height 0.4s ease, opacity 0.3s ease;
+  translate: 0 -10px;
+  transition: opacity 0.3s ease, translate 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
 }
 
-/* OPEN STATE: Triggered when the hidden checkbox is checked */
-.menu-toggle:checked ~ .nav-list {
-  max-height: 400px;
+#meny:popover-open {
+  display: flex;
+  flex-direction: column;
   opacity: 1;
-  pointer-events: auto;
+  translate: 0 0;
+}
+
+@starting-style {
+  #meny:popover-open {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+#meny::backdrop {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.lukk-knapp {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: rgb(97, 196, 103);
+  font-size: 1.3rem;
+  padding: 10px 16px 4px;
+  cursor: pointer;
+}
+
+.lukk-knapp:hover {
+  color: #ffffff;
 }
 
 .nav-list li a {
@@ -111,20 +121,6 @@ h1 {
   font-weight: bold;
 }
 
-/* Burger to 'X' transformation animation */
-.menu-toggle:checked + .burger span:nth-child(1) {
-  transform: translateY(8.5px) rotate(45deg);
-}
-.menu-toggle:checked + .burger span:nth-child(2) {
-  opacity: 0;
-}
-.menu-toggle:checked + .burger span:nth-child(3) {
-  transform: translateY(-8.5px) rotate(-45deg);
-}
-
-/* =========================================
-   3. CONTENT CARDS (.hvit)
-   ========================================= */
 .hvit {
   color: azure;
   background-color: rgba(2, 32, 32, 0.65);
@@ -133,6 +129,8 @@ h1 {
   border: 1px solid rgba(120, 255, 140, 0.25);
   padding: 25px;
   border-radius: 20px;
+  width: 100%;
   max-width: 700px;
+  box-sizing: border-box;
   line-height: 1.6;
 }
